@@ -110,7 +110,7 @@ struct IncidentArchive: Codable, Sendable {
         anchorDate: Date,
         incomingResolved: Bool
     ) -> Int? {
-        if Self.singletonIDs.contains(incident.id) {
+        if Self.singletonIDs.contains(incident.id) || incident.url?.host() == "metastatus.com" {
             let latest = items.indices
                 .filter { items[$0].serviceID == serviceID && items[$0].rawID == incident.id }
                 .max { items[$0].sortDate < items[$1].sortDate }
@@ -127,6 +127,8 @@ struct IncidentArchive: Codable, Sendable {
         if let idx = items.firstIndex(where: { $0.id == primaryID }) {
             return idx
         }
+
+        if incident.id.hasPrefix("arn:") { return nil }
 
         if let normalizedURL {
             if let idx = items.firstIndex(where: { $0.serviceID == serviceID && Self.normalizeURL($0.url) == normalizedURL }) {
@@ -220,7 +222,7 @@ struct IncidentArchive: Codable, Sendable {
     }
 
     static func normalizeURL(_ url: URL?) -> String? {
-        guard let url, let host = url.host()?.lowercased() else { return nil }
+        guard let url, let host = url.host()?.lowercased(), host != "health.aws.amazon.com" else { return nil }
         let path = url.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         guard !path.isEmpty else { return nil }
         let query = url.query().map { "?\($0)" } ?? ""
