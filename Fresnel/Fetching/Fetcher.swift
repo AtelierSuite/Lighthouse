@@ -12,7 +12,7 @@ enum Fetcher {
         configuration.timeoutIntervalForResource = 25
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         configuration.httpAdditionalHeaders = [
-            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Fresnel/0.1",
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Lighthouse/0.1",
             "Accept": "application/json, application/xml, text/xml, */*"
         ]
         return URLSession(configuration: configuration)
