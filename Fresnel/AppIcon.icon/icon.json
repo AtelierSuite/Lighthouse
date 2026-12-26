@@ -4,7 +4,7 @@
   },
   "groups": [
     {
-      "name": "Lamp and gallery",
+      "name": "Lamp",
       "layers": [
         {
           "name": "Lamp",
@@ -14,20 +14,7 @@
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:1,1,1,1.00000"
-              }
-            }
-          ]
-        },
-        {
-          "name": "Gallery",
-          "image-name": "Gallery.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:1,1,1,1.00000"
+                "solid": "srgb:1,1,1,1"
               }
             }
           ]
@@ -45,45 +32,89 @@
       }
     },
     {
-      "name": "Roof",
-      "layers": [
-        {
-          "name": "Roof",
-          "image-name": "Roof.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:0.46,0.86,0.99,1.00000"
-              }
-            }
-          ]
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.44
-      },
-      "specular": true,
-      "blur-material": 0.65,
-      "translucency": {
-        "enabled": true,
-        "value": 0.45
-      }
-    },
-    {
-      "name": "Tower and lantern",
+      "name": "Lighthouse",
       "layers": [
         {
           "name": "Tower",
           "image-name": "Tower.svg",
-          "glass": true
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.26,0.83,0.93,0.82"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.44
+      },
+      "specular": true,
+      "blur-material": 0.12,
+      "translucency": {
+        "enabled": true,
+        "value": 0.45
+      }
+    },
+    {
+      "name": "Frosted glass",
+      "layers": [
+        {
+          "name": "Glass",
+          "image-name": "Glass.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.56,0.9,1,0.23"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "specular": false,
+      "blur-material": 0.28,
+      "translucency": {
+        "enabled": true,
+        "value": 0.45
+      }
+    },
+    {
+      "name": "Light",
+      "layers": [
+        {
+          "name": "Port",
+          "image-name": "Port.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:1,0.5215686274509804,0.5098039215686274,0.74"
+              }
+            }
+          ]
         },
         {
-          "name": "Lantern",
-          "image-name": "Lantern.svg",
-          "glass": true
+          "name": "Starboard",
+          "image-name": "Starboard.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.6431372549019608,1,0.6352941176470588,0.68"
+              }
+            }
+          ]
         }
       ],
       "shadow": {
@@ -92,47 +123,6 @@
       },
       "specular": true,
       "blur-material": 0.65,
-      "translucency": {
-        "enabled": true,
-        "value": 0.45
-      }
-    },
-    {
-      "name": "Beams",
-      "layers": [
-        {
-          "name": "LeftBeam",
-          "image-name": "LeftBeam.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:1,0.60,0.59,0.46"
-              }
-            }
-          ]
-        },
-        {
-          "name": "RightBeam",
-          "image-name": "RightBeam.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:0.64,1,0.65,0.46"
-              }
-            }
-          ]
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.44
-      },
-      "specular": true,
-      "blur-material": 0.85,
       "translucency": {
         "enabled": true,
         "value": 0.45
