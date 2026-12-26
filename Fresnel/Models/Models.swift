@@ -43,29 +43,6 @@ struct Report: Codable, Sendable {
     var pastIncidents: [Incident] = []
     var components: [Component] = []
     var fetchedAt = Date()
-
-    init(
-        level: StatusLevel,
-        incidents: [Incident] = [],
-        pastIncidents: [Incident] = [],
-        components: [Component] = [],
-        fetchedAt: Date = Date()
-    ) {
-        self.level = level
-        self.incidents = incidents
-        self.pastIncidents = pastIncidents
-        self.components = components
-        self.fetchedAt = fetchedAt
-    }
-
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        level = try container.decode(StatusLevel.self, forKey: .level)
-        incidents = try container.decodeIfPresent([Incident].self, forKey: .incidents) ?? []
-        pastIncidents = try container.decodeIfPresent([Incident].self, forKey: .pastIncidents) ?? []
-        components = try container.decodeIfPresent([Component].self, forKey: .components) ?? []
-        fetchedAt = try container.decodeIfPresent(Date.self, forKey: .fetchedAt) ?? Date()
-    }
 }
 
 enum ServiceState: Equatable {
