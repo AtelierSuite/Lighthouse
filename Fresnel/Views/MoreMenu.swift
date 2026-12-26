@@ -5,7 +5,7 @@ struct MoreMenu: View {
 
     var body: some View {
         Menu {
-            Link(destination: URL(string: "https://github.com/katagaki/Fresnel")!) {
+            Link(destination: URL(string: "https://github.com/AtelierSuite/Lighthouse")!) {
                 Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
             }
             Button("Attributions") {
