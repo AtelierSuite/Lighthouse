@@ -1,3 +1,3 @@
 # Lighthouse
 
-See at a glance whether the web services and cloud providers you use every day are up, using their official status pages.
+Status monitor for iPhone and iPad that tracks outages and incident updates across web services and cloud providers.
