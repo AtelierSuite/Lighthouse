@@ -11,7 +11,7 @@ final class StatusStore {
     private(set) var lastRefresh: Date?
     private(set) var favorites: Set<String>
 
-    let services = Catalog.all
+    let services: [Service]
     private let servicesByID: [String: Service]
 
     private static let favoritesKey = "favorites"
@@ -19,7 +19,17 @@ final class StatusStore {
     private static let incidentsURL = URL.applicationSupportDirectory.appending(path: "incidents.json")
 
     init() {
-        servicesByID = Dictionary(uniqueKeysWithValues: Catalog.all.map { ($0.id, $0) })
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        services = ScreenshotMode.services
+        servicesByID = Dictionary(uniqueKeysWithValues: services.map { ($0.id, $0) })
+        favorites = Set(servicesByID.keys)
+        for (index, service) in services.enumerated() {
+            store(ScreenshotMode.report(index), for: service.id)
+        }
+        lastRefresh = ScreenshotMode.reference
+        #else
+        services = Catalog.all
+        servicesByID = Dictionary(uniqueKeysWithValues: services.map { ($0.id, $0) })
         favorites = Set(UserDefaults.standard.stringArray(forKey: Self.favoritesKey) ?? [])
         if let data = try? Data(contentsOf: Self.cacheURL),
            let cached = try? JSONDecoder().decode([String: Report].self, from: data) {
@@ -34,6 +44,7 @@ final class StatusStore {
                 archive.ingest(serviceID: id, report: report)
             }
         }
+        #endif
     }
 
     func service(for id: String) -> Service? {
@@ -60,6 +71,7 @@ final class StatusStore {
     }
 
     func toggleFavorite(_ service: Service) {
+        #if !(DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator))
         if favorites.contains(service.id) {
             favorites.remove(service.id)
         } else {
@@ -69,13 +81,16 @@ final class StatusStore {
         if favorites.contains(service.id), reports[service.id] == nil {
             Task { await refresh(service) }
         }
+        #endif
     }
 
     func refresh(_ service: Service) async {
+        #if !(DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator))
         let report = try? await Fetcher.report(for: service)
         guard !Task.isCancelled else { return }
         store(report, for: service.id)
         save()
+        #endif
     }
 
     private func store(_ report: Report?, for id: String) {
@@ -114,6 +129,7 @@ final class StatusStore {
     }
 
     private func refresh(_ queue: [Service]) async {
+        #if !(DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator))
         guard !isRefreshing, !queue.isEmpty else { return }
         isRefreshing = true
         await withTaskGroup(of: (String, Report?).self) { group in
@@ -134,5 +150,6 @@ final class StatusStore {
         if !Task.isCancelled { lastRefresh = Date() }
         isRefreshing = false
         save()
+        #endif
     }
 }

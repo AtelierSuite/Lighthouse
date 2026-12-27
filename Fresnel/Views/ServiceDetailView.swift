@@ -51,7 +51,7 @@ struct ServiceDetailView: View {
                 LabeledContent("Source", value: service.source.label)
                 if let report {
                     LabeledContent("Checked") {
-                        Text(report.fetchedAt, format: .relative(presentation: .named))
+                        Text(report.fetchedAt.statusDate, format: .relative(presentation: .named))
                     }
                 }
             }
@@ -116,7 +116,7 @@ struct IncidentRow: View {
                         Text(stage)
                     }
                     if let date = incident.updatedAt {
-                        Text(date, format: .relative(presentation: .named))
+                        Text(date.statusDate, format: .relative(presentation: .named))
                     }
                 }
                 .font(.footnote)

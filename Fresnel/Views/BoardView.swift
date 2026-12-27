@@ -69,12 +69,22 @@ private struct RefreshModifier: ViewModifier {
     }
 }
 
+extension Date {
+    var statusDate: Date {
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        .now.addingTimeInterval(timeIntervalSince(ScreenshotMode.reference) - 120)
+        #else
+        self
+        #endif
+    }
+}
+
 extension StatusStore {
     var subtitle: Text? {
         if isRefreshing {
             Text("Checking…")
         } else if let last = lastRefresh {
-            Text("Updated \(last, format: .relative(presentation: .named))")
+            Text("Updated \(last.statusDate, format: .relative(presentation: .named))")
         } else {
             nil
         }
