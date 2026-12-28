@@ -381,6 +381,46 @@ extension Fetcher {
         return .from(incidents: incidents)
     }
 
+    static func t3Code() async throws -> Report {
+        struct Status: Decodable {
+            struct Connect: Decodable {
+                var state: String
+            }
+            struct Event: Decodable {
+                var service: String
+                var level: String
+                var title: String
+                var since: String
+            }
+            var connect: Connect
+            var incidents: [Event]
+        }
+        func level(_ state: String) -> StatusLevel {
+            switch state {
+            case "working": .operational
+            case "down": .major
+            default: .minor
+            }
+        }
+        let status = try await json(Status.self, "https://status.t3.codes/status.json")
+        let isUnknown = status.connect.state == "unknown"
+        if isUnknown, status.incidents.isEmpty { throw FetchError.unreadable }
+        let components = isUnknown ? [] : [
+            Component(id: "connect", name: "T3 Connect", group: nil, level: level(status.connect.state))
+        ]
+        let incidents = status.incidents.map { event in
+            Incident(
+                id: "\(event.service)-\(event.since)",
+                title: event.title,
+                startedAt: Parse.date(event.since),
+                updatedAt: Parse.date(event.since),
+                url: URL(string: "https://status.t3.codes"),
+                level: level(event.level)
+            )
+        }
+        return .from(incidents: incidents, components: components)
+    }
+
     static func azureDevOps() async throws -> Report {
         struct Health: Decodable {
             struct Status: Decodable {

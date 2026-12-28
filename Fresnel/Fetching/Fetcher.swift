@@ -52,6 +52,7 @@ enum Fetcher {
         case .nintendo: try await nintendo()
         case .heroku: try await heroku()
         case .zendesk: try await zendesk()
+        case .t3Code: try await t3Code()
         }
     }
 }
