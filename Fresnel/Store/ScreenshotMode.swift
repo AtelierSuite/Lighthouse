@@ -111,16 +111,32 @@ enum ScreenshotMode {
         guard index < topics.count else { return report }
         let time = reference.addingTimeInterval(-Double(900 + index * 4300))
         let resolved = level == .operational
-        let incident = Incident(
+        var incident = Incident(
             id: "notice-\(index)", title: topics[index],
             stage: resolved ? text("Resolved", "解決済み") : text("In progress", "対応中"),
             detail: index == 0 ? text("The engineering club has added a second server. Files in the queue are uploading again.",
                                      "エンジニア部がサーバーを増設しました。待機中のファイルから順に転送を再開しています。") : nil,
             startedAt: time.addingTimeInterval(-1800), updatedAt: time, resolvedAt: resolved ? time : nil, level: level
         )
+        if index == 4 {
+            incident.detail = text(
+                "The game club is upgrading its build servers before the festival. Offline play is still available.",
+                "文化祭に向けて、ゲーム開発部がビルドサーバーを更新しています。オフラインでは引き続き遊べます。"
+            )
+        }
         if resolved { report.pastIncidents = [incident] } else { report.incidents = [incident] }
-        let components = [text("File uploads", "ファイルのアップロード"), text("Shared folders", "共有フォルダ"),
-                          text("Search", "検索"), text("Preview", "プレビュー"), text("Sign in", "ログイン")]
+        let cloud = [
+            text("File uploads", "ファイルのアップロード"), text("Shared folders", "共有フォルダ"),
+            text("Search", "検索"), text("Preview", "プレビュー"), text("Sign in", "ログイン"),
+            text("Permissions", "アクセス権"), text("Version history", "バージョン履歴"),
+            text("Offline copies", "オフラインコピー"), text("Sync", "同期"), text("Invitations", "招待"),
+            text("Notifications", "通知"), text("Backups", "バックアップ")
+        ]
+        let studio = [
+            text("Test builds", "テストビルド"), text("Game servers", "ゲームサーバー"),
+            text("Multiplayer", "マルチプレイ"), text("Leaderboards", "ランキング"), text("Match replay", "リプレイ")
+        ]
+        let components = index == 4 ? studio : cloud
         report.components = components.enumerated().map { position, title in
             Component(id: "component-\(position)", name: title, level: position < 2 ? level : .operational)
         }

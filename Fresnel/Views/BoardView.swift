@@ -171,7 +171,12 @@ private struct TileSection: View {
 
 struct BrowseView: View {
     @Environment(StatusStore.self) private var store
+    #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+    @State private var query = UserDefaults.standard.bool(forKey: "ScreenshotSearch")
+        ? ScreenshotMode.text("Club", "部") : ""
+    #else
     @State private var query = ""
+    #endif
 
     var body: some View {
         let matches = store.services.filter { $0.name.localizedStandardContains(query) }
