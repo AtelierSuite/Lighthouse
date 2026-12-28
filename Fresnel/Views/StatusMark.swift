@@ -48,6 +48,14 @@ struct ServiceIcon: View {
     var service: Service
     var size: CGFloat = 60
 
+    private var glyph: Image {
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        Image(systemName: service.glyph)
+        #else
+        Image(service.glyph)
+        #endif
+    }
+
     var body: some View {
         let red = Double((service.tint >> 16) & 0xFF) / 255
         let green = Double((service.tint >> 8) & 0xFF) / 255
@@ -57,7 +65,7 @@ struct ServiceIcon: View {
         RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
             .fill(Color(red: red, green: green, blue: blue))
             .overlay {
-                Image(service.glyph)
+                glyph
                     .resizable()
                     .renderingMode(.template)
                     .scaledToFit()

@@ -16,6 +16,7 @@
 		6A3F4070B411BAC3F3CC7C6D /* Probe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733C53CFCE5D835980B2E435 /* Probe.swift */; };
 		6AE9BCF69332B1B00BFB4E4C /* FresnelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901D4249AD86B91C76AFC784 /* FresnelApp.swift */; };
 		78D6B3B59537F2DCB12DDE3E /* XStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EA4DDD2389A18E901AB5A6 /* XStatus.swift */; };
+		5D0BBE2AF52646329CECC948 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED6F283C4824192B7000332 /* ScreenshotMode.swift */; };
 		9830453EFEB79272386B7F57 /* StatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4890F7887929298549D6FB9 /* StatusStore.swift */; };
 		9953FD49F6246CDC7E08C642 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33198B40CD4463762DCADBFA /* Assets.xcassets */; };
 		E44EF241C71140AB8787B2E0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DBFF1A6DD65040A9A69DEAF5 /* AppIcon.icon */; };
@@ -44,6 +45,7 @@
 		901D4249AD86B91C76AFC784 /* FresnelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FresnelApp.swift; sourceTree = "<group>"; };
 		B04590D2F05300EEE7527046 /* Feed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Feed.swift; sourceTree = "<group>"; };
 		BFAEBF17B4757EF4E1F25243 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1ED6F283C4824192B7000332 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		C4890F7887929298549D6FB9 /* StatusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusStore.swift; sourceTree = "<group>"; };
 		D00A9660C0D72A56175DCCCA /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		D8C862BBC6540737E081E42D /* StatusMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMark.swift; sourceTree = "<group>"; };
@@ -96,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				E0B457259542F1412B46C458 /* IncidentStore.swift */,
+				1ED6F283C4824192B7000332 /* ScreenshotMode.swift */,
 				C4890F7887929298549D6FB9 /* StatusStore.swift */,
 			);
 			path = Store;
@@ -245,6 +248,7 @@
 				4896B7C8482D68A4A3DFC2B3 /* Providers.swift in Sources */,
 				E45964ECFA17F44EDAADD725 /* ServiceDetailView.swift in Sources */,
 				05D6873402B547FA8096EC61 /* StatusMark.swift in Sources */,
+				5D0BBE2AF52646329CECC948 /* ScreenshotMode.swift in Sources */,
 				9830453EFEB79272386B7F57 /* StatusStore.swift in Sources */,
 				78D6B3B59537F2DCB12DDE3E /* XStatus.swift in Sources */,
 			);
