@@ -92,6 +92,7 @@ enum Source: Hashable, Sendable {
     case nintendo
     case heroku
     case zendesk
+    case t3Code
 
     var label: String {
         switch self {
@@ -129,6 +130,7 @@ enum Source: Hashable, Sendable {
         case .nintendo: string = "https://www.nintendo.co.jp/netinfo/en_US/index.html"
         case .heroku: string = "https://status.heroku.com"
         case .zendesk: string = "https://status.zendesk.com"
+        case .t3Code: string = "https://status.t3.codes"
         }
         return URL(string: string) ?? URL(string: "https://example.com")!
     }

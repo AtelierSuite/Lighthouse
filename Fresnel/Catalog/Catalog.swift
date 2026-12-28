@@ -325,6 +325,7 @@ enum Catalog {
         Service("Superhuman", .work, "superhuman.com", .statuspage("status.superhuman.com"), 0x1C1C1E, glyph: "Glyphs/superhuman"),
         Service("SurveyMonkey", .work, "surveymonkey.com", .statuspage("status.surveymonkey.com"), 0x00BF6F, glyph: "Glyphs/surveymonkey"),
         Service("Synthesia", .ai, "synthesia.io", .statuspage("status.synthesia.io"), 0x3E57DA, glyph: "Glyphs/synthesia"),
+        Service("T3 Code", .ai, "t3.codes", .t3Code, 0x1C1C1E, glyph: "Glyphs/t3code"),
         Service("Tabnine", .ai, "tabnine.com", .statuspage("status.tabnine.com"), 0x6A5BF5, glyph: "Glyphs/tabnine"),
         Service("Tailscale", .hosting, "tailscale.com", .statuspage("status.tailscale.com"), 0x242424, glyph: "Glyphs/tailscale"),
         Service("Tally", .work, "tally.so", .betterstack("status.tally.so"), 0x1C1C1E, glyph: "Glyphs/tally"),
